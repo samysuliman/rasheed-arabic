@@ -390,7 +390,7 @@
       }
     }
   </style>
-</head>
+<script src="nationality.js?v=1"></script></head>
 
 <body>
 
@@ -655,7 +655,7 @@
         >
       </div>
 
-      <button id="submitBtn" class="submit-btn" type="submit">
+      <div style="margin:12px 0"><label for="rnNationality">الجنسية <span class="en">Nationality</span></label><select data-rn="registration" id="rnNationality" style="display:block;width:100%;max-width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbd5e0;border-radius:11px;font:inherit;background:white"><option value="">استخدام الجنسية المسجلة إن وجدت | Use saved nationality if available</option></select><small style="display:block;margin:5px 0;color:#526b75">اختياري؛ تُحفظ مع بيانات الطالب. | Optional; saved with student details.</small></div><button id="submitBtn" class="submit-btn" type="submit">
 
         <svg class="send-icon" viewBox="0 0 24 24"
              fill="none"
@@ -850,6 +850,7 @@ document
 
 
     const payload = {
+      nationality: window.RasheedNationality?.value()||null,
 
       student_name:
         document.getElementById("studentName")
