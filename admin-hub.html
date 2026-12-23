@@ -115,6 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 0}
         <a class="card" href="student-accounts.html"><div class="ic">🔑</div><h3>حسابات الطلاب</h3><span>إنشاء الحسابات الناقصة بضغطة، وكلمات المرور، والتفعيل والإيقاف.</span></a>
         <a class="card" href="teacher-dashboard.html"><div class="ic">👨‍🏫</div><h3>لوحة المعلم</h3><span>المواد والواجبات والاختبارات والعروض وسجل الدرجات.</span></a>
         <a class="card" href="academic-management.html"><div class="ic">🗂️</div><h3>الإدارة الأكاديمية</h3><span>السنة والفصل الدراسي والفصول والمواد وإسناد المعلمين، ومزامنة الحصر.</span></a>
+        <a class="card hide" id="bookStatsCard" href="admin-book-stats.html"><div class="ic">📊</div><h3>متابعة الكتب</h3><span>مشاهدات الكتب، المعاينات، وضغطات الشراء من مكتبة رشيد.</span></a>
         <a class="card hide" id="userManagementCard" href="user-management.html"><div class="ic">👥</div><h3>المستخدمون والصلاحيات</h3><span>المديرون والمعلمون ورؤساء الأقسام وأولياء الأمور.</span></a>
       </div>
     </section>
@@ -281,7 +282,7 @@ $('roundDlg').addEventListener('close',async()=>{
   if(!R.session()?.access_token){location.href='index.html#login';return;}
   if(!await R.isAdmin()){notice.className='notice error';notice.textContent='هذا الحساب لا يملك صلاحية الإدارة.';return;}
   notice.classList.add('hide');$('adminArea').classList.remove('hide');
-  try{ if(await R.rpc('is_rasheed_arabic_owner')===true){ $('userManagementCard').classList.remove('hide'); $('permission').textContent='👑 مالك المنصة'; } }catch{}
+  try{ if(await R.rpc('is_rasheed_arabic_owner')===true){ $('userManagementCard').classList.remove('hide'); $('bookStatsCard').classList.remove('hide'); $('permission').textContent='👑 مالك المنصة'; } }catch{}
   loadStats();loadLevels();loadCensus();
   if(location.hash) setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),300);
 })();
